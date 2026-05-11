@@ -1,0 +1,7 @@
+{
+  "answer_id": "966e6476-f432-4686-9b14-ae7d55ac1537",
+  "question_id": "d9d38c79-1463-4df5-a266-fa995941d631",
+  "answer": "خطأ في الاتصال بالنموذج: 400 Client Error: Bad Request for url: https://router.huggingface.co/hf-inference/models/HuggingFaceH4/zephyr-7b-beta/v1/chat/completions",
+  "status": "partial",
+  "timestamp": "2026-05-10T23:59:41"
+}

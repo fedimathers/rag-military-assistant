@@ -1,0 +1,7 @@
+{
+  "answer_id": "7ea08d14-d42d-49aa-87b9-d30c9f47c1b5",
+  "question_id": "6166b4aa-f86a-4f8f-ae18-14e089b431e0",
+  "answer": "خطأ في الاتصال بالنموذج: 401 Client Error: Unauthorized for url: https://router.huggingface.co/hf-inference/models/HuggingFaceH4/zephyr-7b-beta/v1/chat/completions",
+  "status": "partial",
+  "timestamp": "2026-05-10T23:56:51"
+}

@@ -1,0 +1,7 @@
+{
+  "answer_id": "76c04d16-d7c1-4ebc-8bfe-b4572bbbe87d",
+  "question_id": "49f4ca09-16cc-4e2a-a727-027f36176a61",
+  "answer": "خطأ في الاتصال بالنموذج: 404 Client Error: Not Found for url: https://api-inference.huggingface.co/models/CohereForAI/aya-23-8B",
+  "status": "partial",
+  "timestamp": "2026-05-10T13:50:16"
+}

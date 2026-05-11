@@ -1,0 +1,7 @@
+{
+  "answer_id": "af254715-feb1-4145-ac72-9b1cd6433392",
+  "question_id": "c92baf0d-74cd-455c-8656-0d22f4d40ca1",
+  "answer": "خطأ في الاتصال بالنموذج: 404 Client Error: Not Found for url: https://api-inference.huggingface.co/models/mistralai/Mistral-7B-Instruct-v0.2",
+  "status": "partial",
+  "timestamp": "2026-05-10T13:55:34"
+}

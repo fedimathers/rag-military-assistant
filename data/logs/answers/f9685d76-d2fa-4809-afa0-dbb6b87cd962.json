@@ -1,0 +1,7 @@
+{
+  "answer_id": "f9685d76-d2fa-4809-afa0-dbb6b87cd962",
+  "question_id": "d3e25c31-fc8a-4bd3-a637-88ef0eb4abaf",
+  "answer": "خطأ في الاتصال بالنموذج: 404 Client Error: Not Found for url: https://api-inference.huggingface.co/v1/chat/completions",
+  "status": "partial",
+  "timestamp": "2026-05-10T14:19:39"
+}

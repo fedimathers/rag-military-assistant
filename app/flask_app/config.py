@@ -52,7 +52,7 @@ EMBEDDING_MODEL_NAME = r"C:\Users\youss\Desktop\rag-military-assistant\models\mu
 # It runs on Hugging Face servers — your machine only sends HTTP requests.
 # HF_API_KEY must be set as an environment variable on your machine.
 # Never hardcode your API key directly in this file.
-LLM_MODEL_NAME = "HuggingFaceH4/zephyr-7b-beta"
+LLM_MODEL_NAME = "mistralai/Mistral-7B-Instruct-v0.3"
 
 HF_API_KEY     = os.environ.get("HF_API_KEY", "")
 

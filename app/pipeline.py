@@ -24,7 +24,15 @@ def answer_question_pipeline(question: str) -> dict:
     8. Return everything
     """
     question_id = log_question(question)
-    chunks      = retrieve_relevant_chunks(question)
+    # Step 2 — Retrieve
+    chunks = retrieve_relevant_chunks(question)
+
+    # TEMPORARY DIAGNOSTIC — remove after debugging
+    print("\n--- RETRIEVED CHUNKS ---")
+    for c in chunks:
+        print(f"Score: {c['similarity_score']:.3f} | Institution: {c['metadata']['institution']} | Stability: {c['metadata']['stability']} | Section: {c['metadata']['section_title']}")
+        print(f"Text preview: {c['text'][:150]}")
+        print("---")
     prompt      = build_user_prompt(question, chunks)
     answer      = generate_answer(prompt)
     status      = classify_answer(question, answer, chunks)

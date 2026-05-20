@@ -6,4 +6,4 @@ vector_store/
 data/logs/
 models/
 *.bin
-*.safetensors
+*.safetensorsmodels/

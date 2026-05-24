@@ -14,6 +14,7 @@ from app.utils.constants import (
     CAMPAIGN_SPECIFIC_KEYWORDS, STABLE_KEYWORDS
 )
 from app.utils.arabic_utils import detect_arabic_section
+from app.utils.text_utils import contains_any
 from app.flask_app.config import (CLEANED_TEXT_DIR, CHUNKS_DIR,
                                    CHUNK_SIZE, CHUNK_OVERLAP)
 from app.utils.file_utils import ensure_directory, read_text_file
@@ -42,20 +43,18 @@ def assign_chunk_stability(section_title: str, chunk_text: str) -> str:
     """
 
     # Priority 1: section title is the strongest signal
-    for keyword in CAMPAIGN_SPECIFIC_KEYWORDS:
-        if keyword in section_title:
-            return CAMPAIGN_SPECIFIC
+    if contains_any(section_title, CAMPAIGN_SPECIFIC_KEYWORDS):
+        return CAMPAIGN_SPECIFIC
 
-    for keyword in STABLE_KEYWORDS:
-        if keyword in section_title:
-            return STABLE
+    if contains_any(section_title, STABLE_KEYWORDS):
+        return STABLE
 
     # Priority 2: count keyword signals in the chunk text
     campaign_signals = sum(
-        1 for kw in CAMPAIGN_SPECIFIC_KEYWORDS if kw in chunk_text
+        1 for kw in CAMPAIGN_SPECIFIC_KEYWORDS if contains_any(chunk_text, [kw])
     )
     stable_signals = sum(
-        1 for kw in STABLE_KEYWORDS if kw in chunk_text
+        1 for kw in STABLE_KEYWORDS if contains_any(chunk_text, [kw])
     )
 
     if campaign_signals > stable_signals:

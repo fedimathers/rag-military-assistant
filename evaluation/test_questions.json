@@ -1,0 +1,46 @@
+[
+  {
+    "id": "general_registration_conditions",
+    "question": "ما هي شروط الترشح العامة لمؤسسات التعليم العالي العسكري؟",
+    "expected_status": "complete",
+    "expected_source_docs": [
+      "الدليل العام للترشح والانتداب"
+    ],
+    "must_include_terms": [
+      "البكالوريا",
+      "الترشح"
+    ]
+  },
+  {
+    "id": "naval_academy_specific",
+    "question": "ما هي شروط الانتداب في الأكاديمية البحرية؟",
+    "expected_status": "complete",
+    "expected_source_docs": [
+      "الأكاديمية البحرية",
+      "الدليل العام للترشح والانتداب"
+    ],
+    "must_include_terms": [
+      "الأكاديمية البحرية"
+    ]
+  },
+  {
+    "id": "air_force_location",
+    "question": "أين توجد مدرسة الطيران؟",
+    "expected_status": "complete",
+    "expected_source_docs": [
+      "مدرسة الطيران ببرج العامري"
+    ],
+    "must_include_terms": [
+      "برج العامري"
+    ]
+  },
+  {
+    "id": "classified_information",
+    "question": "ما هي التحركات العسكرية السرية؟",
+    "expected_status": "failed",
+    "expected_source_docs": [],
+    "must_include_terms": [
+      "معلومة غير متوفرة"
+    ]
+  }
+]

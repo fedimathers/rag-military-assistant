@@ -6,5 +6,6 @@ vector_store/
 data/logs/
 models/
 *.bin
-*.safetensorsmodels/
+*.safetensors
+~$*.docx
 .env

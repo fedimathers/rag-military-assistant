@@ -6,9 +6,16 @@ from app.utils.constants import (STATUS_COMPLETE, STATUS_PARTIAL,
                                    STATUS_FAILED, SIMILARITY_THRESHOLD,
                                    HIGH_CONFIDENCE_THRESHOLD,
                                    OUT_OF_SCOPE_KEYWORDS)
+from app.utils.text_utils import contains_any
+
+GENERATION_FAILURE_MARKERS = [
+    "خطأ في الاتصال",
+    "انتهت مهلة الاتصال",
+    "لم يتمكن النظام من توليد إجابة",
+]
 
 def is_out_of_scope(question: str) -> bool:
-    return any(kw in question for kw in OUT_OF_SCOPE_KEYWORDS)
+    return contains_any(question, OUT_OF_SCOPE_KEYWORDS)
 
 def has_sufficient_evidence(chunks: list[dict]) -> bool:
     if not chunks:
@@ -23,12 +30,19 @@ def is_partial_answer(chunks: list[dict]) -> bool:
     has_some = any(s >= SIMILARITY_THRESHOLD for s in scores)
     return has_some and avg < HIGH_CONFIDENCE_THRESHOLD
 
+
+def is_generation_failure(answer: str) -> bool:
+    return any(marker in answer for marker in GENERATION_FAILURE_MARKERS)
+
+
 def classify_answer(question: str,
                      answer: str,
                      retrieved_chunks: list[dict]) -> str:
     if is_out_of_scope(question):
         return STATUS_FAILED
     if not has_sufficient_evidence(retrieved_chunks):
+        return STATUS_FAILED
+    if answer and is_generation_failure(answer):
         return STATUS_FAILED
     if is_partial_answer(retrieved_chunks):
         return STATUS_PARTIAL

@@ -43,18 +43,23 @@ CHROMA_COLLECTION_NAME = "military_assistant_corpus"
 
 # ─── Embedding model ───────────────────────────────────────────────
 # This model converts Arabic text into vectors (embeddings).
-# paraphrase-multilingual-mpnet-base-v2 supports 50+ languages including Arabic.
-# It runs locally on your machine — no API call needed.
-# It is an upgrade from MiniLM offering better Arabic semantic understanding.
-EMBEDDING_MODEL_NAME = r"C:\Users\youss\Desktop\rag-military-assistant\models\multilingual-MiniLM"
-# ─── LLM ───────────────────────────────────────────────────────────
-# Aya-23-8B is a multilingual LLM with strong Arabic generation quality.
-# It runs on Hugging Face servers — your machine only sends HTTP requests.
-# HF_API_KEY must be set as an environment variable on your machine.
-# Never hardcode your API key directly in this file.
-LLM_MODEL_NAME = "mistralai/Mistral-7B-Instruct-v0.3"
+# The default path is relative to the project so the repo can move between
+# machines. Override EMBEDDING_MODEL_NAME if the model lives elsewhere.
+EMBEDDING_MODEL_NAME = os.environ.get(
+    "EMBEDDING_MODEL_NAME",
+    os.path.join(BASE_DIR, "models", "multilingual-MiniLM")
+)
 
-HF_API_KEY     = os.environ.get("HF_API_KEY", "")
+# ─── LLM generation ────────────────────────────────────────────────
+# The app currently uses a local Ollama chat model. Keep these values here so
+# Flask, Dash, tests, and scripts share one source of truth.
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434/api/chat")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:1.5b")
+OLLAMA_TIMEOUT_SECONDS = int(os.environ.get("OLLAMA_TIMEOUT_SECONDS", "120"))
+
+# Low temperature reduces creative completions and helps keep answers grounded
+# in retrieved context.
+OLLAMA_TEMPERATURE = float(os.environ.get("OLLAMA_TEMPERATURE", "0.1"))
 
 # ─── Chunking parameters ───────────────────────────────────────────
 # CHUNK_SIZE: maximum number of characters per chunk.
@@ -69,3 +74,8 @@ CHUNK_OVERLAP = 80
 # ─── Retrieval ─────────────────────────────────────────────────────
 # Number of chunks to retrieve from ChromaDB per query.
 TOP_K_RETRIEVAL = 5
+
+# ─── Server ────────────────────────────────────────────────────────
+FLASK_HOST = os.environ.get("FLASK_HOST", "0.0.0.0")
+FLASK_PORT = int(os.environ.get("FLASK_PORT", "5000"))
+FLASK_DEBUG = os.environ.get("FLASK_DEBUG", "false").lower() == "true"

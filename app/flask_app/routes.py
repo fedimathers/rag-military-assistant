@@ -4,19 +4,22 @@
 
 from flask import Blueprint, request, jsonify
 from app.pipeline import answer_question_pipeline
+from app.flask_app.schemas import error_payload, validate_ask_payload
 
 bp = Blueprint('main', __name__)
 
 @bp.route('/ask', methods=['POST'])
 def ask_question():
-    data     = request.get_json()
-    if not data or 'question' not in data:
-        return jsonify({"error": "Request body must contain a 'question' field"}), 400
-    question = data.get('question', '').strip()
-    if not question:
-        return jsonify({"error": "Question cannot be empty"}), 400
-    result = answer_question_pipeline(question)
-    return jsonify(result)
+    data = request.get_json(silent=True)
+    question, error = validate_ask_payload(data)
+    if error:
+        return jsonify(error_payload(error)), 400
+
+    try:
+        result = answer_question_pipeline(question)
+        return jsonify(result)
+    except Exception as exc:
+        return jsonify(error_payload(f"Internal server error: {exc}")), 500
 
 @bp.route('/health', methods=['GET'])
 def health_check():

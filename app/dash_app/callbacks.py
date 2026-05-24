@@ -1,6 +1,5 @@
-from dash import Input, Output, State, html, ALL
+from dash import Input, Output, State, html
 import dash_bootstrap_components as dbc
-import time
 
 from app.pipeline import answer_question_pipeline
 from app.utils.constants import STATUS_COMPLETE, STATUS_PARTIAL, STATUS_FAILED

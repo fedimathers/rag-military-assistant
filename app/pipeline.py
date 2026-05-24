@@ -9,7 +9,9 @@ from app.services.answer_status_service import classify_answer
 from app.services.source_service        import format_sources_for_response
 from app.services.logging_service       import (log_question, log_answer,
                                                  log_answer_sources)
-import sys
+from app.utils.constants                import STATUS_FAILED
+
+NO_EVIDENCE_ANSWER = "معلومة غير متوفرة في الوثائق"
 
 def answer_question_pipeline(question: str) -> dict:
     """
@@ -45,9 +47,14 @@ def answer_question_pipeline(question: str) -> dict:
         print(f"  Text Preview: {c['text'][:250]}...", flush=True)
     print(f"{'-'*80}", flush=True)
     
-    prompt      = build_user_prompt(question, chunks)
-    answer      = generate_answer(prompt)
-    status      = classify_answer(question, answer, chunks)
+    status = classify_answer(question, "", chunks)
+    if status == STATUS_FAILED:
+        answer = NO_EVIDENCE_ANSWER
+    else:
+        prompt = build_user_prompt(question, chunks)
+        answer = generate_answer(prompt)
+        status = classify_answer(question, answer, chunks)
+
     sources     = format_sources_for_response(chunks)
     answer_id   = log_answer(question_id, answer, status)
     log_answer_sources(answer_id, chunks)

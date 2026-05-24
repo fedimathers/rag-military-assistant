@@ -1,0 +1,8 @@
+chromadb
+dash
+dash-bootstrap-components
+Flask
+python-docx
+pytest
+requests
+sentence-transformers

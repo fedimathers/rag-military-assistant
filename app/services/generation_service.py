@@ -4,6 +4,10 @@ import requests
 OLLAMA_URL = "http://localhost:11434/api/chat"
 OLLAMA_MODEL = "qwen2.5:1.5b"
 
+# ============== ANSWER GENERATION ==============
+# Sends the prompt to Ollama and gets back the LLM response
+# The prompt includes all context chunks and detailed instructions
+
 def generate_answer(prompt: str) -> str:
     payload = {
         "model": OLLAMA_MODEL,

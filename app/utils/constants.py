@@ -38,11 +38,13 @@ INSTITUTIONS = [
 #               5 is a good starting point — increase if answers are incomplete,
 #               decrease if answers contain too much irrelevant information.
 # SIMILARITY_THRESHOLD: minimum similarity score (0 to 1) for a chunk to be
-#               considered relevant. 0.6 means 60% similarity minimum.
+#               considered relevant. 0.50 means 50% similarity minimum.
+#               Lowered to 50% to be more selective and reduce hallucinations
+#               while still retrieving contextually relevant information.
 # HIGH_CONFIDENCE_THRESHOLD: used to distinguish complete from partial answers.
 #               If average similarity is below this, the answer is partial.
 DEFAULT_TOP_K             = 5
-SIMILARITY_THRESHOLD      = 0.6
+SIMILARITY_THRESHOLD      = 0.50
 HIGH_CONFIDENCE_THRESHOLD = 0.75
 
 # ─── Supported file extensions ─────────────────────────────────────

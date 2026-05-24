@@ -11,8 +11,7 @@ def create_dash_app(flask_server):
         __name__,
         server=flask_server,
         url_base_pathname="/dashboard/",
-        external_stylesheets=[dbc.themes.BOOTSTRAP]
-    )
+        external_stylesheets=[dbc.themes.LUX]    )
     app.layout = build_layout()
     register_callbacks(app)
     return app

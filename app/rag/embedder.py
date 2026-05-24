@@ -7,7 +7,6 @@
 import os
 import json
 from sentence_transformers import SentenceTransformer
-from app.flask_app.config import EMBEDDING_MODEL_NAME, CHUNKS_DIR
 from app.utils.arabic_utils import normalize_arabic_text
 
 # Module-level cache — the model is loaded once and reused.
@@ -23,6 +22,8 @@ def load_embedding_model() -> SentenceTransformer:
     including Arabic, runs locally, and is free.
     It is cached in _model so it is only loaded once per session.
     """
+    from app.flask_app.config import EMBEDDING_MODEL_NAME
+    
     global _model
     if _model is None:
         print(f"Loading embedding model: {EMBEDDING_MODEL_NAME}")
@@ -57,6 +58,8 @@ def embed_all_chunks() -> list[dict]:
     The returned list is passed directly to
     add_chunks_to_vector_store() in vector_store.py.
     """
+    from app.flask_app.config import CHUNKS_DIR
+    
     embedded_chunks = []
 
     for filename in os.listdir(CHUNKS_DIR):

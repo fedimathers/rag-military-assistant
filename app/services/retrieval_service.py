@@ -39,10 +39,29 @@ def build_filters(question: str) -> dict | None:
 
 def retrieve_relevant_chunks(question: str,
                               top_k: int = DEFAULT_TOP_K) -> list[dict]:
+    """
+    Retrieve the most relevant chunks for a question.
+    
+    Step 1: Try searching with institution/temporal filters first (specific)
+    Step 2: If no good results, search without filters (broader)
+    Step 3: Filter by similarity threshold to ensure quality
+    
+    Args:
+        question: The user's question
+        top_k: Number of chunks to retrieve (default 5)
+    
+    Returns:
+        List of relevant chunks sorted by similarity score
+    """
     filters = build_filters(question)
+    print(f"\n🔎 Searching with filters: {filters}", flush=True)
     chunks  = similarity_search(question, top_k=top_k, filters=filters)
+    
     sufficient = any(c['similarity_score'] >= SIMILARITY_THRESHOLD for c in chunks)
     if not sufficient and filters is not None:
+        print(f"⚠️  No sufficient matches with filters, retrying without filters", flush=True)
         chunks = similarity_search(question, top_k=top_k, filters=None)
+    
     chunks = [c for c in chunks if c['similarity_score'] >= SIMILARITY_THRESHOLD]
+    print(f"✅ Retrieved {len(chunks)} chunks above threshold ({SIMILARITY_THRESHOLD:.1%})", flush=True)
     return chunks

@@ -4,9 +4,6 @@
 # Think of it as a library where you search by meaning, not by title.
 
 import chromadb
-from app.flask_app.config import (VECTOR_STORE_DIR,
-                                   CHROMA_COLLECTION_NAME,
-                                   TOP_K_RETRIEVAL)
 from app.rag.embedder import embed_text, embed_all_chunks
 
 _client     = None
@@ -25,6 +22,8 @@ def initialize_vector_store():
     cosine similarity — two vectors pointing in the same
     direction are considered similar regardless of length.
     """
+    from app.flask_app.config import VECTOR_STORE_DIR, CHROMA_COLLECTION_NAME
+    
     global _client, _collection
     _client     = chromadb.PersistentClient(path=VECTOR_STORE_DIR)
     _collection = _client.get_or_create_collection(
@@ -71,7 +70,7 @@ def add_chunks_to_vector_store(chunks: list[dict]) -> None:
 
 
 def similarity_search(query: str,
-                       top_k: int    = TOP_K_RETRIEVAL,
+                       top_k: int    = None,
                        filters: dict = None) -> list[dict]:
     """
     Embed the query and retrieve the top_k most similar chunks.
@@ -89,6 +88,11 @@ def similarity_search(query: str,
     ChromaDB returns distances (lower = more similar).
     We convert to similarity score: similarity = 1 - distance
     """
+    from app.flask_app.config import TOP_K_RETRIEVAL
+    
+    if top_k is None:
+        top_k = TOP_K_RETRIEVAL
+    
     collection      = get_collection()
     query_embedding = embed_text(query)
     where           = filters if filters else None
@@ -123,6 +127,8 @@ def rebuild_vector_store() -> None:
 
     Never run this while users are querying the system.
     """
+    from app.flask_app.config import VECTOR_STORE_DIR, CHROMA_COLLECTION_NAME
+    
     global _collection, _client
     _client = chromadb.PersistentClient(path=VECTOR_STORE_DIR)
     try:
